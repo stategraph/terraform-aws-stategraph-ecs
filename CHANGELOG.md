@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.7] - 2026-11-30
+
+### Changed
+
+- The default `stategraph_version` is 3.2.47.
+
 ## [3.1.6] - 2026-11-27
 
 ### Changed
