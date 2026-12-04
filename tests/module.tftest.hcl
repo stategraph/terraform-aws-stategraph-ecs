@@ -507,3 +507,26 @@ run "invalid_edition" {
 
   expect_failures = [var.edition]
 }
+
+run "cookie_secret" {
+  command = apply
+
+  variables {
+    oauth_cookie_secret = "0123456789abcdef"
+  }
+
+  assert {
+    condition     = jsondecode(nonsensitive(aws_secretsmanager_secret_version.stategraph.secret_string))["cookie_secret"] == "0123456789abcdef"
+    error_message = "The server secret must hold the oauth_cookie_secret value."
+  }
+}
+
+run "invalid_cookie_secret" {
+  command = plan
+
+  variables {
+    oauth_cookie_secret = "too-short"
+  }
+
+  expect_failures = [var.oauth_cookie_secret]
+}
