@@ -36,7 +36,7 @@ RDS PostgreSQL (private subnets, 5432)
 
 ```hcl
 module "stategraph" {
-  source = "github.com/stategraph/terraform-aws-stategraph-ecs?ref=v3.1.10"
+  source = "github.com/stategraph/terraform-aws-stategraph-ecs?ref=v3.1.11"
 
   # Network
   vpc_id             = "vpc-xxxxx"

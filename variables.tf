@@ -123,7 +123,7 @@ variable "oauth_cookie_secret" {
   sensitive   = true
 
   validation {
-    condition     = var.oauth_cookie_secret == null || contains([16, 24, 32], length(coalesce(var.oauth_cookie_secret, "")))
+    condition     = var.oauth_cookie_secret == null ? true : contains([16, 24, 32], length(var.oauth_cookie_secret))
     error_message = "oauth_cookie_secret must have 16, 24, or 32 characters."
   }
 }

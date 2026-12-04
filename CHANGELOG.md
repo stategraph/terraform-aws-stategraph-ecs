@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.11] - 2026-12-04
+
+### Fixed
+
+- The `oauth_cookie_secret` validation accepts the default, null, on Terraform 1.5: `terraform validate` and `terraform plan` succeed.
+
 ## [3.1.10] - 2026-12-04
 
 ### Changed
