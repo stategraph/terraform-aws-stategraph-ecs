@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The default `stategraph_version` is 4.0.0.
 - `orchestration_enabled = false` sets `STATEGRAPH_ORCHESTRATION_ENABLED=false`. From Stategraph 4.0.0, Orchestration is on unless that variable is `false`, and the server no longer reads the `STATEGRAPH_FDW_*` variables. A `STATEGRAPH_ORCHESTRATION_ENABLED` in `extra_environment` or `extra_secrets` wins.
 
 ## [3.1.16] - 2026-12-08
