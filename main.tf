@@ -59,6 +59,12 @@ locals {
     var.security_scanning_enabled ? [
       { name = "STATEGRAPH_SECURITY", value = "1" },
     ] : [],
+    # From Stategraph 4.0.0, Orchestration is on unless this variable is false,
+    # and an earlier server reads false the same way. A name that
+    # extra_environment or extra_secrets sets wins.
+    !var.orchestration_enabled && !contains(local.extra_names, "STATEGRAPH_ORCHESTRATION_ENABLED") ? [
+      { name = "STATEGRAPH_ORCHESTRATION_ENABLED", value = "false" },
+    ] : [],
     var.extra_environment,
   )
 
