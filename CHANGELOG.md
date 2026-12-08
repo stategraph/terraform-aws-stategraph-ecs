@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.1] - 2026-12-08
+
+### Changed
+
+- The default `stategraph_version` is 4.0.1.
+
 ## [4.0.0] - 2026-12-08
 
 Breaking: stop every task before the upgrade to Stategraph 4.0.0.
