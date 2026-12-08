@@ -7,10 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-08
+
+Breaking: stop every task before the upgrade to Stategraph 4.0.0.
+
 ### Changed
 
 - The default `stategraph_version` is 4.0.0.
-- `orchestration_enabled = false` sets `STATEGRAPH_ORCHESTRATION_ENABLED=false`. From Stategraph 4.0.0, Orchestration is on unless that variable is `false`, and the server no longer reads the `STATEGRAPH_FDW_*` variables. A `STATEGRAPH_ORCHESTRATION_ENABLED` in `extra_environment` or `extra_secrets` wins.
+- `orchestration_enabled = false` sets `STATEGRAPH_ORCHESTRATION_ENABLED=false`. From Stategraph 4.0.0, Orchestration is on unless that variable is `false`. A `STATEGRAPH_ORCHESTRATION_ENABLED` in `extra_environment` or `extra_secrets` wins.
+- Stategraph 4.0.0 keeps the Orchestration tables in the Stategraph database, and its first start copies them from the `terrateam` database of an earlier release. Stop every task before this upgrade: see "To 4.0.0 from an earlier release" in the README.
+
+### Removed
+
+- The `STATEGRAPH_FDW_*` secrets of the task definition. Stategraph 4.0.0 does not read them. A deployment that runs an earlier release with Orchestration on stays on module 3.1.16.
 
 ## [3.1.16] - 2026-12-08
 
