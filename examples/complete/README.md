@@ -98,7 +98,7 @@ aws ecs describe-services \
 
 ## Upgrading
 
-Set `stategraph_version` in `terraform.tfvars` to the new release and apply. ECS does a rolling deployment.
+Set `stategraph_version` in `terraform.tfvars` to the new release and apply. ECS does a rolling deployment. For the upgrade to 4.0.0 from an earlier release, stop every task first: see [To 4.0.0 from an earlier release](../../README.md#to-400-from-an-earlier-release).
 
 ## Cleanup
 

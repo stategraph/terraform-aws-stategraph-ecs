@@ -262,6 +262,21 @@ stategraph_version = "<version>"
 
 Read the release notes of the versions that you skip on the [releases page](https://github.com/stategraph/releases/releases). See [Upgrades](https://stategraph.com/docs/admin/operations/upgrades).
 
+### To 4.0.0 from an earlier release
+
+Stategraph 4.0.0 keeps the Orchestration tables in the Stategraph database. A service that ran Orchestration on an earlier release has a second database, `terrateam`, on the same PostgreSQL server. The first start of 4.0.0 copies its Orchestration tables into the Stategraph database.
+
+A rolling deployment is not safe for this upgrade. It starts the new tasks while the old ones run, and when a new task fails, the deployment circuit breaker goes back to the earlier release, which does not start on the merged database. Make a backup of both databases, then stop every task before you apply:
+
+```bash
+aws ecs update-service \
+  --cluster $(terraform output -raw ecs_cluster_name) \
+  --service $(terraform output -raw ecs_service_name) \
+  --desired-count 0
+```
+
+The module ignores later changes to the desired count. After `terraform apply`, set it back with the same command and `--desired-count` of your `ecs_desired_count`. To go back to the earlier release, restore the backup of both databases. See [Upgrade from two databases](https://stategraph.com/docs/admin/self-hosting/orchestration#upgrade-from-two-databases).
+
 ## Upgrading the module from 2.x
 
 Version 3.0.0 runs the Open Source image by default. An Enterprise deployment sets `edition = "enterprise"` before it applies the upgrade. `stategraph_version` sets the release, and `stategraph_image` defaults to null. A `stategraph_image` that you set still wins.
