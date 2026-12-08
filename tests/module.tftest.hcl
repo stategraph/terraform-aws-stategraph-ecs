@@ -344,6 +344,11 @@ run "orchestration_off" {
     condition     = length([for s in jsondecode(aws_ecs_task_definition.stategraph.container_definitions)[0].secrets : s if startswith(s.name, "STATEGRAPH_FDW_")]) == 0
     error_message = "With orchestration_enabled = false the bridge variables must stay unset."
   }
+
+  assert {
+    condition     = [for e in jsondecode(aws_ecs_task_definition.stategraph.container_definitions)[0].environment : e.value if e.name == "STATEGRAPH_ORCHESTRATION_ENABLED"] == ["false"]
+    error_message = "With orchestration_enabled = false the module must set STATEGRAPH_ORCHESTRATION_ENABLED=false."
+  }
 }
 
 run "orchestration_override" {

@@ -191,7 +191,7 @@ The module sets `STATEGRAPH_SECURITY=1`. See [Enable security scanning](https://
 
 ## Orchestration
 
-Stategraph Orchestration is on by default. At the first start, it creates its `terrateam` database on the same RDS instance. Open the console as an instance admin and connect GitHub or GitLab from the **Get Started** page. For GitHub, the console creates the GitHub App and stores it, with no change to the module.
+Stategraph Orchestration is on by default: its tables are in the schema `orchestration` of the Stategraph database. Open the console as an instance admin and connect GitHub or GitLab from the **Get Started** page. For GitHub, the console creates the GitHub App and stores it, with no change to the module.
 
 To bring a GitHub App that you manage yourself, pass its credentials:
 
@@ -243,8 +243,6 @@ module "stategraph" {
 ```
 
 The `stategraph` database must exist before the first start. The tasks need network access to the server on the given port. The module stores the credentials in Secrets Manager.
-
-For Orchestration, the user also needs `CREATEDB` and `CREATEROLE`, and superuser rights for the `postgres_fdw` extension (`rds_superuser` on Amazon RDS). Without them, the server runs and Orchestration is unavailable.
 
 ## Network options
 
