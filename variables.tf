@@ -52,7 +52,7 @@ variable "edition" {
 variable "stategraph_version" {
   description = "Stategraph release of the server image. Each server release moves the default. Pin a release in production"
   type        = string
-  default     = "4.0.4"
+  default     = "4.0.5"
 }
 
 variable "stategraph_image" {
