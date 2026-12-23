@@ -58,7 +58,7 @@ variable "edition" {
 variable "stategraph_version" {
   description = "Stategraph release of the server image"
   type        = string
-  default     = "4.0.16"
+  default     = "4.0.17"
 }
 
 variable "license_key" {
